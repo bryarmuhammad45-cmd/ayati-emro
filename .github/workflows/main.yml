@@ -45,14 +45,37 @@ jobs:
       - name: Sync Android
         run: npx cap sync android
 
-      - name: Create app icon
+      - name: Create real launcher icon
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
-          mkdir -p android/app/src/main/res/drawable
-          convert "file_00000000eff08210b10b4cfe2fddb1d4.png" \
-            -resize 512x512 \
-            android/app/src/main/res/drawable/ayati_icon.png
+
+          ICON="file_00000000eff08210b10b4cfe2fddb1d4.png"
+
+          test -f "$ICON"
+
+          RES="android/app/src/main/res"
+
+          mkdir -p "$RES/mipmap-mdpi"
+          mkdir -p "$RES/mipmap-hdpi"
+          mkdir -p "$RES/mipmap-xhdpi"
+          mkdir -p "$RES/mipmap-xxhdpi"
+          mkdir -p "$RES/mipmap-xxxhdpi"
+
+          convert "$ICON" -resize 48x48^ -gravity center -extent 48x48 "$RES/mipmap-mdpi/ic_launcher.png"
+          convert "$ICON" -resize 72x72^ -gravity center -extent 72x72 "$RES/mipmap-hdpi/ic_launcher.png"
+          convert "$ICON" -resize 96x96^ -gravity center -extent 96x96 "$RES/mipmap-xhdpi/ic_launcher.png"
+          convert "$ICON" -resize 144x144^ -gravity center -extent 144x144 "$RES/mipmap-xxhdpi/ic_launcher.png"
+          convert "$ICON" -resize 192x192^ -gravity center -extent 192x192 "$RES/mipmap-xxxhdpi/ic_launcher.png"
+
+          cp "$RES"/mipmap-mdpi/ic_launcher.png "$RES/mipmap-mdpi/ic_launcher_round.png"
+          cp "$RES"/mipmap-hdpi/ic_launcher.png "$RES/mipmap-hdpi/ic_launcher_round.png"
+          cp "$RES"/mipmap-xhdpi/ic_launcher.png "$RES/mipmap-xhdpi/ic_launcher_round.png"
+          cp "$RES"/mipmap-xxhdpi/ic_launcher.png "$RES/mipmap-xxhdpi/ic_launcher_round.png"
+          cp "$RES"/mipmap-xxxhdpi/ic_launcher.png "$RES/mipmap-xxxhdpi/ic_launcher_round.png"
+
+          rm -f "$RES/mipmap-anydpi-v26/ic_launcher.xml"
+          rm -f "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
 
       - name: Build APK
         run: |
