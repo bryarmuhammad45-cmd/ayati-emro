@@ -12,19 +12,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
+      - name: Setup Android
         uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install packages
         run: npm install
@@ -37,6 +44,15 @@ jobs:
 
       - name: Sync Android
         run: npx cap sync android
+
+      - name: Create app icon
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p android/app/src/main/res/drawable
+          convert "file_00000000eff08210b10b4cfe2fddb1d4.png" \
+            -resize 512x512 \
+            android/app/src/main/res/drawable/ayati_icon.png
 
       - name: Build APK
         run: |
