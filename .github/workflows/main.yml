@@ -45,6 +45,9 @@ jobs:
       - name: Sync Android
         run: npx cap sync android
 
+      - name: Install native widget
+        run: bash scripts/add-widget.sh
+
       - name: Create real launcher icon
         run: |
           sudo apt-get update
