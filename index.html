@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
@@ -5,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173c32">
 <title>ئایەتی ئەمڕۆ</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -40,21 +43,17 @@ main{max-width:520px;margin:auto;padding:16px}
 button{
  border:0;border-radius:12px;padding:13px;
  background:#173c32;color:white;
- font-family:inherit;
- font-size:15px;font-weight:bold;cursor:pointer;
- transition:0.2s;
+ font-family:inherit;font-size:15px;font-weight:bold;
+ cursor:pointer;transition:0.2s;
 }
 button:active{transform:scale(0.98)}
 button.gold{background:#c69b45;color:#173c32}
 button.light{background:#eee;color:#173c32}
 button.audio-btn{
  background:rgba(255,255,255,0.12);
- color:#f1d58a;
- border:1px solid #d6ad5c66;
- padding:8px 18px;
- font-size:14px;
- margin-top:12px;
- border-radius:20px;
+ color:#f1d58a;border:1px solid #d6ad5c66;
+ padding:8px 18px;font-size:14px;
+ margin-top:12px;border-radius:20px;
 }
 input{
  width:100%;padding:12px;border:1px solid #ccc;
@@ -71,22 +70,20 @@ input{
 .small{font-size:13px;color:#666;line-height:1.9}
 .center{text-align:center}
 #status{font-size:13px;color:#a87927;margin:10px 0}
-#meaning, #modalMeaning{
+#meaning,#modalMeaning{
  line-height:2;font-size:15px;color:#f5f5f5;
  text-align:justify;text-align-last:center;
 }
 .badge{
  display:inline-block;background:#e6f4ea;color:#137333;
- padding:5px 12px;border-radius:15px;font-size:13px;margin-top:10px;
+ padding:5px 12px;border-radius:15px;
+ font-size:13px;margin-top:10px;
 }
-
 .modal-backdrop{
- display:none;
- position:fixed;inset:0;z-index:9999;
- background:rgba(10, 25, 20, 0.82);
+ display:none;position:fixed;inset:0;z-index:9999;
+ background:rgba(10,25,20,0.82);
  backdrop-filter:blur(4px);
- padding:18px;
- align-items:center;justify-content:center;
+ padding:18px;align-items:center;justify-content:center;
  overflow-y:auto;
 }
 .modal-backdrop.show{display:flex}
@@ -95,13 +92,11 @@ input{
  background:#173c32;color:#fff;
  border:2px solid #e4c477;
  border-radius:24px;padding:22px 18px;
- text-align:center;
- box-shadow:0 18px 40px rgba(0,0,0,0.45);
+ text-align:center;box-shadow:0 18px 40px rgba(0,0,0,0.45);
  max-height:90vh;overflow-y:auto;
 }
 .modal-tag{
- display:inline-block;
- background:rgba(228,196,119,0.16);
+ display:inline-block;background:rgba(228,196,119,0.16);
  color:#f1d58a;border:1px solid #d6ad5c66;
  padding:5px 14px;border-radius:20px;font-size:13px;
 }
@@ -110,6 +105,7 @@ input{
 }
 </style>
 </head>
+
 <body>
 
 <div class="modal-backdrop" id="scheduledModal">
@@ -155,15 +151,13 @@ input{
 <div class="card">
  <h3 style="margin-top:0">✅ خوێندمەوە</h3>
  <p class="small">دوای خوێندنەوەی ئایەتەکە و تێگەیشتن لە واتاکەی، ئەم دوگمەیە دابگرە.</p>
- <button class="gold" style="width:100%" id="readBtn" onclick="readAyah()">
- ئایەتەکەم خوێندەوە
- </button>
+ <button class="gold" style="width:100%" id="readBtn" onclick="readAyah()">ئایەتەکەم خوێندەوە</button>
  <div id="readStatus" class="center"></div>
 </div>
 
 <div class="card">
  <h3 style="margin-top:0">⏰ کاتی دەرکەوتنی ئایەت</h3>
- <p class="small">کاتێک دیاری بکە بۆ ئەوەی ئایەتەکە بێتە سەر شاشەکە. ئەگەر لەو کاتەدا ئەپەکە داخرابوو یان مۆبایل کوژابوو، کاتێک بیکەیتەوە نیشان دەدرێت.</p>
+ <p class="small">کاتێک دیاری بکە بۆ ویجێتی سەر شاشە. ویجێتەکە ئایەتەکە لەسەر شاشە پیشان دەدات. ئەگەر ئەپەکە داخرا، نوێکردنەوەی کاتەکە لەوانەیە بەهۆی ڕێکخستنی وزەی مۆبایل دوا بکەوێت.</p>
  <label>کاتی دڵخوازت:</label>
  <input type="time" id="alarmTime" value="08:00">
  <div class="row">
@@ -171,9 +165,7 @@ input{
   <button class="light" style="flex:1" onclick="openScheduledModal('تاقیکردنەوەی کات')">👁️ پیشاندان</button>
  </div>
  <p id="alarmStatus" class="small center"></p>
- <button class="light" style="width:100%;margin-top:5px" onclick="enableNotifications()">
- 🔔 چالاککردنی ئاگادارکردنەوە
- </button>
+ <button class="light" style="width:100%;margin-top:5px" onclick="enableNotifications()">🔔 چالاککردنی ئاگادارکردنەوە</button>
 </div>
 
 <div class="card">
@@ -182,39 +174,98 @@ input{
   <button class="light" onclick="previousAyah()">⬅️ ئایەتی پێشوو</button>
   <button class="light" onclick="nextAyahManual()">ئایەتی دواتر ➡️</button>
  </div>
- <button class="light" style="width:100%;margin-top:10px;color:#b91c1c" onclick="resetProgress()">
- 🔄 دەستپێکردنەوە لە سەرەتاوە
- </button>
+ <button class="light" style="width:100%;margin-top:10px;color:#b91c1c" onclick="resetProgress()">🔄 دەستپێکردنەوە لە سەرەتاوە</button>
  <p class="small">ئەم ئەپە ئایەتەکان بە ڕیزبەندی قورئان دەخوێنێتەوە، لە فاتیحەوە تا ناس.</p>
 </div>
 
 <div id="status" class="center"></div>
 <p class="small center">خوا یارمەتیدەرت بێت بۆ تەواوکردنی حەتمی قورئان 🤲</p>
-
 </main>
 
 <script>
 const API = "https://api.alquran.cloud/v1/quran/quran-uthmani";
 const TAFSIR_API = "https://api.alquran.cloud/v1/ayah";
+
 let ayahs = [];
 let current = Number(localStorage.getItem("quranPosition") || 0);
 let lastRead = localStorage.getItem("lastRead") || "";
 let lastTriggeredSlot = localStorage.getItem("lastTriggeredSlot") || "";
-let checkInterval = null;
 let audio = new Audio();
 let isPlaying = false;
 let activeAudioTarget = null;
+let widgetSyncVersion = 0;
+
+function digits(n) {
+ return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+}
+
+function today() {
+ return new Date().toLocaleDateString("en-CA");
+}
 
 function hasNotificationSupport() {
- return typeof window !== "undefined" && "Notification" in window && typeof Notification.requestPermission === "function";
+ return typeof window !== "undefined" &&
+  "Notification" in window &&
+  typeof Notification.requestPermission === "function";
 }
 
 function getCapacitorLocalNotifications() {
  const cap = window.Capacitor;
- if (cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.LocalNotifications) {
+ if (cap && cap.isNativePlatform &&
+     cap.isNativePlatform() && cap.Plugins &&
+     cap.Plugins.LocalNotifications) {
   return cap.Plugins.LocalNotifications;
  }
  return null;
+}
+
+/* پەیوەندی بە ویجێتی Android */
+function getAyahWidget() {
+ const cap = window.Capacitor;
+ if (cap && cap.isNativePlatform &&
+     cap.isNativePlatform() && cap.Plugins &&
+     cap.Plugins.AyahWidget) {
+  return cap.Plugins.AyahWidget;
+ }
+ return null;
+}
+
+/* ناردنی ئایەت و واتا و کات بۆ ویجێت */
+async function syncNativeWidget() {
+ const Widget = getAyahWidget();
+ if (!Widget || !ayahs.length) return;
+
+ const a = ayahs[current];
+ if (!a) return;
+
+ const version = ++widgetSyncVersion;
+ const time = localStorage.getItem("alarmTime") || "08:00";
+
+ let meaning = "واتای کوردی بەردەست نییە.";
+
+ try {
+  meaning = await fetchKurdishTafsirText(a.globalNumber);
+ } catch (e) {
+  console.log("Widget meaning unavailable:", e);
+ }
+
+ // ئەگەر لە کاتی بارکردنی واتادا ئایەت گۆڕابێت، داتای کۆن مەنوێنەوە.
+ if (version !== widgetSyncVersion || !ayahs[current] ||
+     ayahs[current].globalNumber !== a.globalNumber) {
+  return;
+ }
+
+ try {
+  await Widget.saveVerse({
+   arabic: a.text,
+   meaning: meaning,
+   surah: a.surah,
+   number: "ئایەتی " + digits(a.ayahNumber),
+   time: time
+  });
+ } catch (e) {
+  console.error("Widget sync error:", e);
+ }
 }
 
 async function syncNativeDailyNotification() {
@@ -237,45 +288,50 @@ async function syncNativeDailyNotification() {
   const now = new Date();
   const firstTrigger = new Date();
   firstTrigger.setHours(hour, minute, 0, 0);
+
   if (firstTrigger <= now) {
    firstTrigger.setDate(firstTrigger.getDate() + 1);
   }
 
-  const a = ayahs[current] || { surah: "قورئانی پیرۆز", ayahNumber: 1 };
+  const a = ayahs[current] || {
+   surah: "قورئانی پیرۆز",
+   ayahNumber: 1
+  };
 
   await LN.schedule({
-   notifications: [
-    {
-     id: 1001,
-     title: "📖 ئایەتی ئەمڕۆ",
-     body: `کاتی خوێندنەوەی ئایەتەکەتە (${a.surah} - ئایەتی ${digits(a.ayahNumber)}).`,
-     schedule: {
-      at: firstTrigger,
-      every: "day",
-      allowWhileIdle: true
-     },
-     extra: { openAyah: true }
-    }
-   ]
+   notifications: [{
+    id: 1001,
+    title: "📖 ئایەتی ئەمڕۆ",
+    body: `کاتی خوێندنەوەی ئایەتەکەتە (${a.surah} - ئایەتی ${digits(a.ayahNumber)}).`,
+    schedule: {
+     at: firstTrigger,
+     every: "day",
+     allowWhileIdle: true
+    },
+    extra: { openAyah: true }
+   }]
   });
  } catch (e) {
   console.error("LocalNotifications error:", e);
  }
 }
 
-(function bindNotificationTap() {
+function bindNotificationTap() {
  const LN = getCapacitorLocalNotifications();
  if (!LN || !LN.addListener) return;
+
  LN.addListener("localNotificationActionPerformed", () => {
   const t = localStorage.getItem("alarmTime") || "08:00";
   openScheduledModal(`⏰ کاتی دیاریکراو: ${t}`);
  });
-})();
+}
 
 function openDB() {
  return new Promise((resolve, reject) => {
   const req = indexedDB.open("QuranDailyDB", 1);
-  req.onupgradeneeded = e => e.target.result.createObjectStore("store");
+  req.onupgradeneeded = e => {
+   e.target.result.createObjectStore("store");
+  };
   req.onsuccess = e => resolve(e.target.result);
   req.onerror = e => reject(e);
  });
@@ -290,7 +346,9 @@ async function getCachedQuran() {
    req.onsuccess = () => resolve(req.result);
    req.onerror = () => resolve(null);
   });
- } catch { return null; }
+ } catch {
+  return null;
+ }
 }
 
 async function setCachedQuran(data) {
@@ -298,27 +356,29 @@ async function setCachedQuran(data) {
   const db = await openDB();
   const tx = db.transaction("store", "readwrite");
   tx.objectStore("store").put(data, "ayahs");
- } catch (e) { console.error(e); }
+ } catch (e) {
+  console.error(e);
+ }
 }
 
 function savePosition() {
  localStorage.setItem("quranPosition", current);
 }
 
-function digits(n) {
- return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
-}
-
 async function loadQuran() {
  document.getElementById("status").textContent = "تکایە چاوەڕێ بکە...";
+
  try {
   let saved = await getCachedQuran();
+
   if (saved && saved.length) {
    ayahs = saved;
   } else {
-   let response = await fetch(API);
-   if (!response.ok) throw Error("API");
-   let json = await response.json();
+   const response = await fetch(API);
+   if (!response.ok) throw Error("Quran API");
+
+   const json = await response.json();
+
    ayahs = json.data.surahs.flatMap(s =>
     s.ayahs.map(a => ({
      globalNumber: a.number,
@@ -328,15 +388,21 @@ async function loadQuran() {
      ayahNumber: a.numberInSurah
     }))
    );
+
    await setCachedQuran(ayahs);
   }
+
   current = Math.max(0, Math.min(current, ayahs.length - 1));
+
   showAyah();
   syncNativeDailyNotification();
+
   document.getElementById("status").textContent =
    "قورئان ئامادەیە – " + digits(ayahs.length) + " ئایەت";
+
   checkScheduledTime(true);
  } catch (e) {
+  console.error(e);
   document.getElementById("status").textContent =
    "پەیوەندی ئینتەرنێت پێویستە بۆ یەکەم جار بارکردنی قورئان.";
   document.getElementById("arabic").textContent = "قورئان بار نەکرا";
@@ -346,44 +412,67 @@ async function loadQuran() {
 async function fetchKurdishTafsirText(globalNum) {
  const cacheKey = "tafsir_" + globalNum;
  const cached = localStorage.getItem(cacheKey);
+
  if (cached) return cached;
 
  const res = await fetch(`${TAFSIR_API}/${globalNum}/ku.asan`);
+ if (!res.ok) throw Error("Tafsir API");
+
  const data = await res.json();
+
  if (data.status === "OK" && data.data.text) {
   localStorage.setItem(cacheKey, data.data.text);
   return data.data.text;
  }
+
  return "واتای کوردی بەردەست نییە.";
 }
 
 async function loadKurdishTafsir(globalNum) {
  const meaningEl = document.getElementById("meaning");
  meaningEl.textContent = "بارکردنی تەفسیری کوردی...";
+
  try {
-  meaningEl.textContent = await fetchKurdishTafsirText(globalNum);
+  const result = await fetchKurdishTafsirText(globalNum);
+  if (ayahs[current] &&
+      ayahs[current].globalNumber === globalNum) {
+   meaningEl.textContent = result;
+  }
  } catch {
-  meaningEl.textContent = "بۆ بینینی تەفسیری کوردی ئەم ئایەتە پێویستت بە ئینتەرنێتە.";
+  meaningEl.textContent =
+   "بۆ بینینی تەفسیری کوردی ئەم ئایەتە پێویستت بە ئینتەرنێتە.";
  }
 }
 
 async function openScheduledModal(reasonText) {
  if (!ayahs.length) return;
+
  stopAudio();
+
  const a = ayahs[current];
  const t = localStorage.getItem("alarmTime") || "08:00";
- document.getElementById("modalTimeBadge").textContent = reasonText || ("⏰ کاتی دیاریکراو: " + t);
+
+ document.getElementById("modalTimeBadge").textContent =
+  reasonText || ("⏰ کاتی دیاریکراو: " + t);
+
  document.getElementById("modalSurah").textContent = a.surah;
  document.getElementById("modalArabic").textContent = a.text;
+
  document.getElementById("modalNumber").textContent =
-  "ئایەتی " + digits(a.ayahNumber) + " (کۆی گشتی: " + digits(a.globalNumber) + ")";
- document.getElementById("modalMeaning").textContent = "بارکردنی واتای کوردی...";
+  "ئایەتی " + digits(a.ayahNumber) +
+  " (کۆی گشتی: " + digits(a.globalNumber) + ")";
+
+ document.getElementById("modalMeaning").textContent =
+  "بارکردنی واتای کوردی...";
+
  document.getElementById("scheduledModal").classList.add("show");
 
  try {
-  document.getElementById("modalMeaning").textContent = await fetchKurdishTafsirText(a.globalNumber);
+  document.getElementById("modalMeaning").textContent =
+   await fetchKurdishTafsirText(a.globalNumber);
  } catch {
-  document.getElementById("modalMeaning").textContent = "بۆ بینینی تەفسیری کوردی ئەم ئایەتە پێویستت بە ئینتەرنێتە.";
+  document.getElementById("modalMeaning").textContent =
+   "بۆ بینینی تەفسیری کوردی ئەم ئایەتە پێویستت بە ئینتەرنێتە.";
  }
 }
 
@@ -399,38 +488,62 @@ function readFromModal() {
 
 function showAyah() {
  if (!ayahs.length) return;
+
  stopAudio();
- let a = ayahs[current];
+
+ const a = ayahs[current];
+
  document.getElementById("surah").textContent = a.surah;
  document.getElementById("arabic").textContent = a.text;
+
  document.getElementById("number").textContent =
-  "ئایەتی " + digits(a.ayahNumber) + " (کۆی گشتی: " + digits(a.globalNumber) + ")";
+  "ئایەتی " + digits(a.ayahNumber) +
+  " (کۆی گشتی: " + digits(a.globalNumber) + ")";
+
  document.getElementById("count").textContent =
   digits(current + 1) + " / " + digits(ayahs.length);
- let p = ((current + 1) / ayahs.length) * 100;
+
+ const p = ((current + 1) / ayahs.length) * 100;
+
  document.getElementById("bar").style.width = p + "%";
- document.getElementById("percent").textContent = digits(p.toFixed(2)) + "٪";
+ document.getElementById("percent").textContent =
+  digits(p.toFixed(2)) + "٪";
 
  const statusEl = document.getElementById("readStatus");
+
  if (lastRead === today()) {
-  statusEl.innerHTML = '<span class="badge">✔️ ئەرکی ئەمڕۆت جێبەجێ کردووە</span>';
+  statusEl.innerHTML =
+   '<span class="badge">✔️ ئەرکی ئەمڕۆت جێبەجێ کردووە</span>';
  } else {
   statusEl.innerHTML = "";
  }
 
  savePosition();
+
+ // نوێکردنەوەی واتا و ناردنی ئایەت بۆ ویجێت
  loadKurdishTafsir(a.globalNumber);
+ syncNativeWidget();
 }
 
 function toggleAudio(target) {
  if (!ayahs.length) return;
- const isSameTarget = isPlaying && activeAudioTarget === target;
+
+ const isSameTarget =
+  isPlaying && activeAudioTarget === target;
+
  stopAudio();
+
  if (isSameTarget) return;
 
- const btn = document.getElementById(target === "modal" ? "modalAudioBtn" : "audioBtn");
+ const btn = document.getElementById(
+  target === "modal" ? "modalAudioBtn" : "audioBtn"
+ );
+
  const a = ayahs[current];
- audio.src = `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.globalNumber}.mp3`;
+
+ audio.src =
+  `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.globalNumber}.mp3`;
+
  btn.textContent = "⏳ چاوەڕێ بکە...";
  activeAudioTarget = target;
 
@@ -442,6 +555,7 @@ function toggleAudio(target) {
   btn.textContent = "🔊 گوێگرتن لە ئایەتەکە";
   alert("بۆ گوێگرتن لە دەنگ پێویستت بە ئینتەرنێتە.");
  });
+
  audio.onended = () => stopAudio();
 }
 
@@ -450,23 +564,26 @@ function stopAudio() {
  audio.currentTime = 0;
  isPlaying = false;
  activeAudioTarget = null;
- document.getElementById("audioBtn").textContent = "🔊 گوێگرتن لە ئایەتەکە";
- document.getElementById("modalAudioBtn").textContent = "🔊 گوێگرتن لە ئایەتەکە";
-}
 
-function today() {
- return new Date().toLocaleDateString("en-CA");
+ document.getElementById("audioBtn").textContent =
+  "🔊 گوێگرتن لە ئایەتەکە";
+
+ document.getElementById("modalAudioBtn").textContent =
+  "🔊 گوێگرتن لە ئایەتەکە";
 }
 
 function readAyah() {
  if (!ayahs.length) return;
+
  if (lastRead === today()) {
   if (!confirm("ئەرکی ئەمڕۆت تەواو کردووە! دەتەوێت ئایەتێکی زیادەش بخوێنیت؟")) {
    return;
   }
  }
+
  lastRead = today();
  localStorage.setItem("lastRead", lastRead);
+
  if (current < ayahs.length - 1) {
   current++;
   savePosition();
@@ -504,52 +621,69 @@ function resetProgress() {
 }
 
 function saveTime() {
- let t = document.getElementById("alarmTime").value || "08:00";
+ const t = document.getElementById("alarmTime").value || "08:00";
+
  localStorage.setItem("alarmTime", t);
  localStorage.removeItem("lastTriggeredSlot");
  lastTriggeredSlot = "";
- document.getElementById("alarmStatus").textContent = "کاتەکە پاشەکەوت کرا: " + t;
+
+ document.getElementById("alarmStatus").textContent =
+  "کاتەکە پاشەکەوت کرا: " + t;
+
+ // نوێکردنەوەی ئاگادارکردنەوە و ویجێت
  syncNativeDailyNotification();
+ syncNativeWidget();
  checkScheduledTime(true);
 }
 
 async function enableNotifications() {
  checkScheduledTime(false);
+
  const LN = getCapacitorLocalNotifications();
+
  if (LN) {
   await syncNativeDailyNotification();
-  alert("ئاگادارکردنەوەی ئەندرۆید بۆ کاتی " + (localStorage.getItem("alarmTime") || "08:00") + " چالاک کرا.");
+  alert("ئاگادارکردنەوەی ئەندرۆید بۆ کاتی " +
+   (localStorage.getItem("alarmTime") || "08:00") +
+   " چالاک کرا.");
   return;
  }
+
  if (!hasNotificationSupport()) {
-  alert("ئەم وێبگەڕە نۆتیفیکەیشنی سیستەم پشتگیری ناکات، بەڵام کاتێک کاتی دیاریکراو (" + (localStorage.getItem("alarmTime") || "08:00") + ") بێت ئایەتەکە ڕاستەوخۆ دێتە سەر شاشە.");
+  alert("ئەم وێبگەڕە نۆتیفیکەیشنی سیستەم پشتگیری ناکات.");
   return;
  }
+
  try {
   if (Notification.permission === "granted") {
    alert("ئاگادارکردنەوە چالاک کرا.");
    return;
   }
-  let permission = await Notification.requestPermission();
+
+  const permission = await Notification.requestPermission();
+
   if (permission === "granted") {
    alert("ئاگادارکردنەوە چالاک کرا.");
   } else {
-   alert("مۆڵەت نەدرا، بەڵام ئایەتەکە لە کاتی دیاریکراودا دێتە سەر شاشە.");
+   alert("مۆڵەت نەدرا.");
   }
  } catch {
-  alert("کاتەکە چالاک کرا و لە کاتی خۆیدا دێتە سەر شاشە.");
+  alert("نەتوانرا ئاگادارکردنەوە چالاک بکرێت.");
  }
 }
 
 function checkScheduledTime(allowCatchUpOnOpen) {
  if (!ayahs.length) return;
+
  const t = localStorage.getItem("alarmTime") || "08:00";
  const [targetH, targetM] = t.split(":").map(Number);
+
  if (Number.isNaN(targetH) || Number.isNaN(targetM)) return;
 
  const now = new Date();
  const todayStr = today();
  const slotKey = `${todayStr}_${t}`;
+
  if (lastTriggeredSlot === slotKey) return;
 
  const scheduledDate = new Date();
@@ -557,13 +691,17 @@ function checkScheduledTime(allowCatchUpOnOpen) {
 
  const diffMinutes = (now - scheduledDate) / 60000;
  const isExactMinute = diffMinutes >= 0 && diffMinutes < 1;
- const isMissedTodayOnOpen = allowCatchUpOnOpen && diffMinutes >= 0 && lastRead !== todayStr;
+
+ const isMissedTodayOnOpen =
+  allowCatchUpOnOpen && diffMinutes >= 0 &&
+  lastRead !== todayStr;
 
  if (isExactMinute || isMissedTodayOnOpen) {
   lastTriggeredSlot = slotKey;
   localStorage.setItem("lastTriggeredSlot", slotKey);
 
-  if (hasNotificationSupport() && Notification.permission === "granted") {
+  if (hasNotificationSupport() &&
+      Notification.permission === "granted") {
    try {
     new Notification("📖 ئایەتی ئەمڕۆ", {
      body: `کاتی خوێندنەوەی ئایەتی قورئانەکەتە (${t}).`,
@@ -576,14 +714,27 @@ function checkScheduledTime(allowCatchUpOnOpen) {
  }
 }
 
-let savedTime = localStorage.getItem("alarmTime") || "08:00";
+/* بارکردنی کاتی پاشەکەوتکراو */
+const savedTime = localStorage.getItem("alarmTime") || "08:00";
+
 document.getElementById("alarmTime").value = savedTime;
-document.getElementById("alarmStatus").textContent = "کاتی ئێستا: " + savedTime;
-checkInterval = setInterval(() => checkScheduledTime(false), 15000);
+document.getElementById("alarmStatus").textContent =
+ "کاتی ئێستا: " + savedTime;
+
+/* پشکنینی کات لە کاتی کراوەبوونی ئەپ */
+setInterval(() => checkScheduledTime(false), 15000);
+
 document.addEventListener("visibilitychange", () => {
- if (!document.hidden) checkScheduledTime(true);
+ if (!document.hidden) {
+  checkScheduledTime(true);
+  syncNativeWidget();
+ }
 });
+
+/* دەستپێکردنی ئەپ */
 loadQuran();
+bindNotificationTap();
 </script>
+
 </body>
 </html>
