@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
@@ -6,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173c32">
 <title>ئایەتی ئەمڕۆ</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;background:#f4f3ed;color:#173c32;
- font-family:Tahoma,Arial,sans-serif;
+ font-family:'Vazirmatn',Tahoma,Arial,sans-serif;
 }
 header{
  background:#173c32;color:#e4c477;
@@ -18,7 +18,7 @@ header{
  border-radius:0 0 28px 28px;
 }
 header h1{margin:5px;font-size:25px}
-header p{margin:8px;color:#eee}
+header p{margin:8px;color:#eee;font-size:14px}
 main{max-width:520px;margin:auto;padding:16px}
 .card{
  background:white;border-radius:20px;
@@ -28,36 +28,57 @@ main{max-width:520px;margin:auto;padding:16px}
 .verse{
  background:#173c32;color:#fff;
  border:2px solid #d6ad5c;
- border-radius:20px;padding:25px 16px;
+ border-radius:20px;padding:25px 18px;
  text-align:center;
 }
 .arabic{
- font-family:"Traditional Arabic",serif;
- font-size:29px;line-height:2.2;
- color:#f1d58a;
+ font-family:'Amiri Quran',"Traditional Arabic",serif;
+ font-size:30px;line-height:2.3;
+ color:#f1d58a;margin:15px 0;
 }
-.info{color:#e4c477;margin-top:15px}
+.info{color:#e4c477;margin-top:10px;font-size:14px}
 button{
  border:0;border-radius:12px;padding:13px;
  background:#173c32;color:white;
+ font-family:inherit;
  font-size:15px;font-weight:bold;cursor:pointer;
+ transition:0.2s;
 }
+button:active{transform:scale(0.98)}
 button.gold{background:#c69b45;color:#173c32}
 button.light{background:#eee;color:#173c32}
+button.audio-btn{
+ background:rgba(255,255,255,0.12);
+ color:#f1d58a;
+ border:1px solid #d6ad5c66;
+ padding:8px 18px;
+ font-size:14px;
+ margin-top:12px;
+ border-radius:20px;
+}
 input{
- width:100%;padding:13px;border:1px solid #ccc;
- border-radius:10px;font-size:17px;margin:10px 0;
+ width:100%;padding:12px;border:1px solid #ccc;
+ border-radius:10px;font-size:16px;margin:10px 0;
+ font-family:inherit;
 }
 .progress{
  height:13px;background:#e8e8e8;
  border-radius:20px;overflow:hidden;margin:12px 0;
 }
-.bar{height:100%;width:0;background:#c69b45}
+.bar{height:100%;width:0;background:#c69b45;transition:width 0.4s}
 .row{display:flex;gap:9px;flex-wrap:wrap}
 .row button{flex:1}
-.small{font-size:13px;color:#777;line-height:1.9}
+.small{font-size:13px;color:#666;line-height:1.9}
 .center{text-align:center}
-#status{font-size:13px;color:#a87927}
+#status{font-size:13px;color:#a87927;margin:10px 0}
+#meaning{
+ line-height:2;font-size:15px;color:#f5f5f5;
+ text-align:justify;text-align-last:center;
+}
+.badge{
+ display:inline-block;background:#e6f4ea;color:#137333;
+ padding:5px 12px;border-radius:15px;font-size:13px;margin-top:10px;
+}
 </style>
 </head>
 <body>
@@ -71,49 +92,51 @@ input{
 <main>
 
 <div class="card center">
- <h3>🌙 حەتمی قورئانی پیرۆز</h3>
+ <h3 style="margin-top:0">🌙 حەتمی قورئانی پیرۆز</h3>
  <div id="count">ئامادەکردنی قورئان...</div>
  <div class="progress"><div class="bar" id="bar"></div></div>
  <div id="percent">٠٪</div>
 </div>
 
 <div class="verse">
- <div id="surah">سورەتی الفاتحة</div>
+ <div id="surah" style="font-weight:bold;color:#e4c477">سورەتی الفاتحة</div>
  <div class="arabic" id="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
  <div class="info" id="number">ئایەتی ١</div>
- <hr style="border-color:#d6ad5c">
- <div id="meaning" style="line-height:2">
-   دەقی واتای کوردی لە وەشانی داهاتوودا بە سەرچاوەی پشتڕاستکراو زیاد دەکرێت.
- </div>
+ <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">🔊 گوێگرتن لە ئایەتەکە</button>
+ <hr style="border:0;border-top:1px solid #d6ad5c55;margin:18px 0">
+ <div id="meaning">بارکردنی واتای کوردی...</div>
 </div>
 
 <div class="card">
- <h3>✅ خوێندمەوە</h3>
- <p class="small">دوای خوێندنەوەی ئایەتەکە، ئەم دوگمەیە دابگرە بۆ چوونە ئایەتی داهاتوو.</p>
+ <h3 style="margin-top:0">✅ خوێندمەوە</h3>
+ <p class="small">دوای خوێندنەوەی ئایەتەکە و تێگەیشتن لە واتاکەی، ئەم دوگمەیە دابگرە.</p>
  <button class="gold" style="width:100%" id="readBtn" onclick="readAyah()">
  ئایەتەکەم خوێندەوە
  </button>
- <p id="readStatus" class="center small"></p>
+ <div id="readStatus" class="center"></div>
 </div>
 
 <div class="card">
- <h3>⏰ کاتی دەرکەوتنی ئایەت</h3>
- <p class="small">کاتێک دیاری بکە. ئەگەر کات دیاری نەکەیت، کاتی بنەڕەتی ٨ی بەیانی دەبێت.</p>
+ <h3 style="margin-top:0">⏰ کاتی دەرکەوتنی ئایەت</h3>
+ <p class="small">کاتێک دیاری بکە بۆ بیرخستنەوە (کاتێک ئەپەکە کراوەیە یان لە باکگراوندایە).</p>
  <label>کاتی دڵخوازت:</label>
  <input type="time" id="alarmTime" value="08:00">
  <button style="width:100%" onclick="saveTime()">پاشەکەوتکردنی کات</button>
  <p id="alarmStatus" class="small center"></p>
- <button class="light" style="width:100%;margin-top:8px" onclick="enableNotifications()">
+ <button class="light" style="width:100%;margin-top:5px" onclick="enableNotifications()">
  🔔 چالاککردنی ئاگادارکردنەوە
  </button>
 </div>
 
 <div class="card">
- <h3>⚙️ بەڕێوەبردنی حەتم</h3>
+ <h3 style="margin-top:0">⚙️ بەڕێوەبردنی حەتم</h3>
  <div class="row">
-  <button class="light" onclick="previousAyah()">ئایەتی پێشوو</button>
-  <button class="light" onclick="resetProgress()">دەستپێکردنەوە</button>
+  <button class="light" onclick="previousAyah()">⬅️ ئایەتی پێشوو</button>
+  <button class="light" onclick="nextAyahManual()">ئایەتی دواتر ➡️</button>
  </div>
+ <button class="light" style="width:100%;margin-top:10px;color:#b91c1c" onclick="resetProgress()">
+ 🔄 دەستپێکردنەوە لە سەرەتاوە
+ </button>
  <p class="small">ئەم ئەپە ئایەتەکان بە ڕیزبەندی قورئان دەخوێنێتەوە، لە فاتیحەوە تا ناس.</p>
 </div>
 
@@ -123,154 +146,195 @@ input{
 </main>
 
 <script>
-const API="https://api.alquran.cloud/v1/quran/quran-uthmani";
-let ayahs=[];
-let current=Number(localStorage.getItem("quranPosition")||0);
-let lastRead=localStorage.getItem("lastRead")||"";
-let timer=null;
+const API = "https://api.alquran.cloud/v1/quran/quran-uthmani";
+const TAFSIR_API = "https://api.alquran.cloud/v1/ayah";
+let ayahs = [];
+let current = Number(localStorage.getItem("quranPosition") || 0);
+let lastRead = localStorage.getItem("lastRead") || "";
+let timer = null;
+let audio = new Audio();
+let isPlaying = false;
 
-function savePosition(){
- localStorage.setItem("quranPosition",current);
+// بەکارهێنانی IndexedDB لە جیاتی localStorage بۆ ئەوەی بیرگە پڕ نەبێت
+function openDB() {
+ return new Promise((resolve, reject) => {
+  const req = indexedDB.open("QuranDailyDB", 1);
+  req.onupgradeneeded = e => e.target.result.createObjectStore("store");
+  req.onsuccess = e => resolve(e.target.result);
+  req.onerror = e => reject(e);
+ });
 }
 
-function digits(n){
- return String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+async function getCachedQuran() {
+ try {
+  const db = await openDB();
+  return new Promise(resolve => {
+   const tx = db.transaction("store", "readonly");
+   const req = tx.objectStore("store").get("ayahs");
+   req.onsuccess = () => resolve(req.result);
+   req.onerror = () => resolve(null);
+  });
+ } catch { return null; }
 }
 
-async function loadQuran(){
- document.getElementById("status").textContent="تکایە چاوەڕێ بکە...";
- try{
-  let saved=localStorage.getItem("quranData");
-  if(saved){
-   ayahs=JSON.parse(saved);
-  }else{
-   let response=await fetch(API);
-   if(!response.ok)throw Error("API");
-   let json=await response.json();
-   ayahs=json.data.surahs.flatMap(s=>
-    s.ayahs.map(a=>({
-     text:a.text,
-     surah:s.name,
-     surahNumber:s.number,
-     ayahNumber:a.numberInSurah
+async function setCachedQuran(data) {
+ try {
+  const db = await openDB();
+  const tx = db.transaction("store", "readwrite");
+  tx.objectStore("store").put(data, "ayahs");
+ } catch (e) { console.error(e); }
+}
+
+function savePosition() {
+ localStorage.setItem("quranPosition", current);
+}
+
+function digits(n) {
+ return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+}
+
+async function loadQuran() {
+ document.getElementById("status").textContent = "تکایە چاوەڕێ بکە...";
+ try {
+  let saved = await getCachedQuran();
+  if (saved && saved.length) {
+   ayahs = saved;
+  } else {
+   let response = await fetch(API);
+   if (!response.ok) throw Error("API");
+   let json = await response.json();
+   ayahs = json.data.surahs.flatMap(s =>
+    s.ayahs.map(a => ({
+     globalNumber: a.number,
+     text: a.text,
+     surah: s.name,
+     surahNumber: s.number,
+     ayahNumber: a.numberInSurah
     }))
    );
-   localStorage.setItem("quranData",JSON.stringify(ayahs));
+   await setCachedQuran(ayahs);
   }
-  current=Math.min(current,ayahs.length-1);
+  current = Math.max(0, Math.min(current, ayahs.length - 1));
   showAyah();
-  document.getElementById("status").textContent=
-   "قورئان ئامادەیە – "+digits(ayahs.length)+" ئایەت";
- }catch(e){
-  document.getElementById("status").textContent=
+  document.getElementById("status").textContent =
+   "قورئان ئامادەیە – " + digits(ayahs.length) + " ئایەت";
+ } catch (e) {
+  document.getElementById("status").textContent =
    "پەیوەندی ئینتەرنێت پێویستە بۆ یەکەم جار بارکردنی قورئان.";
-  document.getElementById("arabic").textContent="قورئان بار نەکرا";
+  document.getElementById("arabic").textContent = "قورئان بار نەکرا";
  }
 }
 
-function showAyah(){
- if(!ayahs.length)return;
- let a=ayahs[current];
- document.getElementById("surah").textContent=a.surah;
- document.getElementById("arabic").textContent=a.text;
- document.getElementById("number").textContent=
-  "ئایەتی "+digits(a.ayahNumber);
- document.getElementById("count").textContent=
-  digits(current+1)+" / "+digits(ayahs.length);
- let p=(current+1)/ayahs.length*100;
- document.getElementById("bar").style.width=p+"%";
- document.getElementById("percent").textContent=
-  digits(p.toFixed(2))+"٪";
- document.getElementById("readStatus").textContent=
-  lastRead===today()?"ئەم ئایەتە خوێندراوەتەوە":"";
- savePosition();
+async function loadKurdishTafsir(globalNum) {
+ const meaningEl = document.getElementById("meaning");
+ const cacheKey = "tafsir_" + globalNum;
+ const cached = localStorage.getItem(cacheKey);
+ if (cached) {
+  meaningEl.textContent = cached;
+  return;
+ }
+ meaningEl.textContent = "بارکردنی تەفسیری کوردی...";
+ try {
+  const res = await fetch(`${TAFSIR_API}/${globalNum}/ku.asan`);
+  const data = await res.json();
+  if (data.status === "OK" && data.data.text) {
+   meaningEl.textContent = data.data.text;
+   localStorage.setItem(cacheKey, data.data.text);
+  } else {
+   meaningEl.textContent = "واتای کوردی بەردەست نییە.";
+  }
+ } catch {
+  meaningEl.textContent = "بۆ بینینی تەفسیری کوردی ئەم ئایەتە پێویستت بە ئینتەرنێتە.";
+ }
 }
 
-function today(){
+function showAyah() {
+ if (!ayahs.length) return;
+ stopAudio();
+ let a = ayahs[current];
+ document.getElementById("surah").textContent = a.surah;
+ document.getElementById("arabic").textContent = a.text;
+ document.getElementById("number").textContent =
+  "ئایەتی " + digits(a.ayahNumber) + " (کۆی گشتی: " + digits(a.globalNumber) + ")";
+ document.getElementById("count").textContent =
+  digits(current + 1) + " / " + digits(ayahs.length);
+ let p = ((current + 1) / ayahs.length) * 100;
+ document.getElementById("bar").style.width = p + "%";
+ document.getElementById("percent").textContent = digits(p.toFixed(2)) + "٪";
+
+ const statusEl = document.getElementById("readStatus");
+ if (lastRead === today()) {
+  statusEl.innerHTML = '<span class="badge">✔️ ئەرکی ئەمڕۆت جێبەجێ کردووە</span>';
+ } else {
+  statusEl.innerHTML = "";
+ }
+
+ savePosition();
+ loadKurdishTafsir(a.globalNumber);
+}
+
+function toggleAudio() {
+ if (!ayahs.length) return;
+ const btn = document.getElementById("audioBtn");
+ if (isPlaying) {
+  stopAudio();
+  return;
+ }
+ const a = ayahs[current];
+ audio.src = `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.globalNumber}.mp3`;
+ btn.textContent = "⏳ چاوەڕێ بکە...";
+ audio.play().then(() => {
+  isPlaying = true;
+  btn.textContent = "⏸️ وەستاندنی دەنگ";
+ }).catch(() => {
+  btn.textContent = "🔊 گوێگرتن لە ئایەتەکە";
+  alert("بۆ گوێگرتن لە دەنگ پێویستت بە ئینتەرنێتە.");
+ });
+ audio.onended = () => stopAudio();
+}
+
+function stopAudio() {
+ audio.pause();
+ audio.currentTime = 0;
+ isPlaying = false;
+ document.getElementById("audioBtn").textContent = "🔊 گوێگرتن لە ئایەتەکە";
+}
+
+function today() {
  return new Date().toLocaleDateString("en-CA");
 }
 
-function readAyah(){
- if(!ayahs.length)return;
- if(lastRead===today()){
-  alert("ئەم ئایەتە پێشتر خوێندراوەتەوە.");
-  return;
+function readAyah() {
+ if (!ayahs.length) return;
+ if (lastRead === today()) {
+  if (!confirm("ئەرکی ئەمڕۆت تەواو کردووە! دەتەوێت ئایەتێکی زیادەش بخوێنیت؟")) {
+   return;
+  }
  }
- lastRead=today();
- localStorage.setItem("lastRead",lastRead);
- if(current<ayahs.length-1){
+ lastRead = today();
+ localStorage.setItem("lastRead", lastRead);
+ if (current < ayahs.length - 1) {
   current++;
   savePosition();
   showAyah();
-  alert("خوا قبوڵی بکات 🤲 ئایەتی داهاتوو ئامادەیە.");
- }else{
-  alert("پیرۆزە! حەتمی قورئانی پیرۆزت تەواو کرد.");
+ } else {
+  alert("پیرۆزە! حەتمی قورئانی پیرۆزت تەواو کرد 🤲");
  }
 }
 
-function previousAyah(){
- if(current>0){
+function previousAyah() {
+ if (current > 0) {
   current--;
   showAyah();
  }
 }
 
-function resetProgress(){
- if(confirm("دڵنیایت دەتەوێت حەتمەکە لە سەرەتاوە دەست پێ بکەیت؟")){
-  current=0;
-  lastRead="";
-  localStorage.removeItem("lastRead");
+function nextAyahManual() {
+ if (current < ayahs.length - 1) {
+  current++;
   showAyah();
  }
 }
 
-function saveTime(){
- let t=document.getElementById("alarmTime").value||"08:00";
- localStorage.setItem("alarmTime",t);
- document.getElementById("alarmStatus").textContent=
- "کاتەکە پاشەکەوت کرا: "+t;
- schedule();
-}
-
-async function enableNotifications(){
- if(!("Notification" in window)){
-  alert("ئەم وێبگەڕە ئاگادارکردنەوە پشتگیری ناکات.");
-  return;
- }
- let permission=await Notification.requestPermission();
- if(permission==="granted"){
-  alert("ئاگادارکردنەوە چالاک کرا.");
-  schedule();
- }else{
-  alert("تکایە مۆڵەتی ئاگادارکردنەوە بدە.");
- }
-}
-
-function schedule(){
- clearTimeout(timer);
- let t=localStorage.getItem("alarmTime")||"08:00";
- let [h,m]=t.split(":").map(Number);
- let now=new Date();
- let next=new Date();
- next.setHours(h,m,0,0);
- if(next<=now)next.setDate(next.getDate()+1);
- let delay=next-now;
- timer=setTimeout(()=>{
-  if(Notification.permission==="granted"){
-   new Notification("📖 ئایەتی ئەمڕۆ",{
-    body:"کاتی خوێندنەوەی ئایەتی قورئانەکەتە.",
-    tag:"daily-ayah"
-   });
-  }
-  schedule();
- },delay);
-}
-
-let savedTime=localStorage.getItem("alarmTime")||"08:00";
-document.getElementById("alarmTime").value=savedTime;
-document.getElementById("alarmStatus").textContent=
- "کاتی ئێستا: "+savedTime;
-loadQuran();
-</script>
-</body>
-</html>
+function resetProgress() {
+ if (confirm("دڵن
