@@ -337,4 +337,60 @@ function nextAyahManual() {
 }
 
 function resetProgress() {
- if (confirm("دڵن
+ if (confirm("دڵنیایت دەتەوێت حەتمەکە لە سەرەتاوە دەست پێ بکەیت؟")) {
+  current = 0;
+  lastRead = "";
+  localStorage.removeItem("lastRead");
+  showAyah();
+ }
+}
+
+function saveTime() {
+ let t = document.getElementById("alarmTime").value || "08:00";
+ localStorage.setItem("alarmTime", t);
+ document.getElementById("alarmStatus").textContent = "کاتەکە پاشەکەوت کرا: " + t;
+ schedule();
+}
+
+async function enableNotifications() {
+ if (!("Notification" in window)) {
+  alert("ئەم وێبگەڕە ئاگادارکردنەوە پشتگیری ناکات.");
+  return;
+ }
+ let permission = await Notification.requestPermission();
+ if (permission === "granted") {
+  alert("ئاگادارکردنەوە چالاک کرا.");
+  schedule();
+ } else {
+  alert("تکایە مۆڵەتی ئاگادارکردنەوە بدە.");
+ }
+}
+
+function schedule() {
+ clearTimeout(timer);
+ let t = localStorage.getItem("alarmTime") || "08:00";
+ let [h, m] = t.split(":").map(Number);
+ let now = new Date();
+ let next = new Date();
+ next.setHours(h, m, 0, 0);
+ if (next <= now) next.setDate(next.getDate() + 1);
+ let delay = next - now;
+ timer = setTimeout(() => {
+  if (Notification.permission === "granted") {
+   new Notification("📖 ئایەتی ئەمڕۆ", {
+    body: "کاتی خوێندنەوەی ئایەتی قورئانەکەتە.",
+    tag: "daily-ayah"
+   });
+  }
+  schedule();
+ }, delay);
+}
+
+let savedTime = localStorage.getItem("alarmTime") || "08:00";
+document.getElementById("alarmTime").value = savedTime;
+document.getElementById("alarmStatus").textContent = "کاتی ئێستا: " + savedTime;
+schedule();
+loadQuran();
+</script>
+</body>
+</html>
