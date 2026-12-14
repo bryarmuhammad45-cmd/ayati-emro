@@ -7,6 +7,54 @@ RES="$APP/res"
 
 mkdir -p "$JAVA" "$RES/layout" "$RES/xml"
 
+cat > "$JAVA/AyahWidgetPlugin.java" <<'EOF'
+package com.bryar.ayatiemro;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import com.getcapacitor.*;
+import com.getcapacitor.annotation.*;
+
+@CapacitorPlugin(name = "AyahWidget")
+public class AyahWidgetPlugin extends Plugin {
+
+    @PluginMethod
+    public void saveVerse(PluginCall call) {
+        Context c = getContext();
+
+        SharedPreferences p = c.getSharedPreferences("AyahWidget", 0);
+        SharedPreferences.Editor e = p.edit();
+
+        e.putString("arabic", call.getString("arabic", ""));
+        e.putString("meaning", call.getString("meaning", ""));
+        e.putString("surah", call.getString("surah", ""));
+        e.putString("number", call.getString("number", ""));
+        e.putString("time", call.getString("time", "08:00"));
+        e.apply();
+
+        AyahWidgetProvider.updateWidget(c);
+        AyahWidgetProvider.schedule(c);
+
+        call.resolve();
+    }
+}
+EOF
+
+cat > "$JAVA/MainActivity.java" <<'EOF'
+package com.bryar.ayatiemro;
+
+import android.os.Bundle;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(AyahWidgetPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+}
+EOF
+
 cat > "$JAVA/AyahWidgetProvider.java" <<'EOF'
 package com.bryar.ayatiemro;
 
@@ -31,25 +79,27 @@ public class AyahWidgetProvider extends AppWidgetProvider {
         SharedPreferences p = context.getSharedPreferences("AyahWidget", 0);
 
         String arabic = p.getString("arabic", "ئایەتی ئەمڕۆ");
-        String meaning = p.getString("meaning", "بۆ بینینی ئایەتەکە ئەپەکە بکەرەوە");
+        String meaning = p.getString("meaning", "ئەپەکە بکەرەوە");
         String surah = p.getString("surah", "");
         String number = p.getString("number", "");
 
         for (int id : ids) {
-            RemoteViews views = new RemoteViews(context.getPackageName(),
-                    R.layout.ayah_widget);
+            RemoteViews views = new RemoteViews(
+                context.getPackageName(), R.layout.ayah_widget
+            );
 
             views.setTextViewText(R.id.widget_arabic, arabic);
             views.setTextViewText(R.id.widget_meaning, meaning);
             views.setTextViewText(R.id.widget_reference, surah + " " + number);
 
             Intent open = context.getPackageManager()
-                    .getLaunchIntentForPackage(context.getPackageName());
+                .getLaunchIntentForPackage(context.getPackageName());
 
             if (open != null) {
                 PendingIntent pi = PendingIntent.getActivity(
-                        context, 0, open,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                    context, 0, open,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                );
                 views.setOnClickPendingIntent(R.id.widget_root, pi);
             }
 
@@ -59,9 +109,8 @@ public class AyahWidgetProvider extends AppWidgetProvider {
 
     public static void schedule(Context context) {
         SharedPreferences p = context.getSharedPreferences("AyahWidget", 0);
-        String time = p.getString("time", "08:00");
+        String[] parts = p.getString("time", "08:00").split(":");
 
-        String[] parts = time.split(":");
         int hour = Integer.parseInt(parts[0]);
         int minute = Integer.parseInt(parts[1]);
 
@@ -77,13 +126,17 @@ public class AyahWidgetProvider extends AppWidgetProvider {
 
         Intent intent = new Intent(context, AyahWidgetReceiver.class);
         PendingIntent pi = PendingIntent.getBroadcast(
-                context, 2026, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            context, 2026, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
 
-        AlarmManager alarm = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        AlarmManager alarm = (AlarmManager)
+            context.getSystemService(Context.ALARM_SERVICE);
+
         if (alarm != null) {
             alarm.setAndAllowWhileIdle(
-                    AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), pi);
+                AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), pi
+            );
         }
     }
 
@@ -125,27 +178,24 @@ cat > "$RES/layout/ayah_widget.xml" <<'EOF'
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="﷽  ئایەتی ئەمڕۆ"
+        android:text="﷽ ئایەتی ئەمڕۆ"
         android:textColor="#D6AD5C"
         android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp"/>
+        android:textStyle="bold"/>
 
     <TextView
         android:id="@+id/widget_arabic"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
         android:textColor="#FFFFFF"
         android:textSize="22sp"
         android:gravity="center"
-        android:layout_marginBottom="8dp"/>
+        android:padding="8dp"/>
 
     <TextView
         android:id="@+id/widget_meaning"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="ئایەتەکە لێرە پیشان دەدرێت"
         android:textColor="#FFFFFF"
         android:textSize="14sp"
         android:gravity="center"/>
@@ -157,7 +207,7 @@ cat > "$RES/layout/ayah_widget.xml" <<'EOF'
         android:textColor="#D6AD5C"
         android:textSize="12sp"
         android:gravity="center"
-        android:layout_marginTop="8dp"/>
+        android:padding="6dp"/>
 </LinearLayout>
 EOF
 
@@ -172,4 +222,36 @@ cat > "$RES/xml/ayah_widget_info.xml" <<'EOF'
     android:widgetCategory="home_screen"/>
 EOF
 
-echo "Widget files created."
+python3 - <<'PY'
+p = "android/app/src/main/AndroidManifest.xml"
+s = open(p).read()
+
+permission = '<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>'
+if permission not in s:
+    s = s.replace('<application', permission + '\n    <application', 1)
+
+receiver = '''
+        <receiver
+            android:name=".AyahWidgetProvider"
+            android:label="ئایەتی ئەمڕۆ"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ayah_widget_info"/>
+        </receiver>
+
+        <receiver
+            android:name=".AyahWidgetReceiver"
+            android:exported="false"/>
+'''
+
+if 'android:name=".AyahWidgetProvider"' not in s:
+    s = s.replace('</application>', receiver + '\n    </application>')
+
+open(p, 'w').write(s)
+PY
+
+echo "Native widget installed."
